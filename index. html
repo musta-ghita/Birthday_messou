@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أسئلة جريئة 😈</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: linear-gradient(135deg, #ff4da6, #ff99cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #fff;
+      text-align: center;
+    }.card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+.question {
+  font-size: 20px;
+  margin: 20px 0;
+  min-height: 60px;
+}
+
+button {
+  border: none;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #00ff99;
+  color: #000;
+}
+
+.no {
+  background: #ff3366;
+  color: #fff;
+}
+
+.next {
+  background: #fff;
+  color: #ff4da6;
+  display: none;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);} 
+  to {opacity: 1; transform: translateY(0);} 
+}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>لعبة الأسئلة الجريئة 😏🔥</h1>
+    <div class="question" id="question">اضغط ابدأ 😜</div><button class="yes" onclick="answerYes()">نعم 💚</button>
+<button class="no" onclick="answerNo()">لا 💔</button>
+<br />
+<button class="next" id="nextBtn" onclick="nextQuestion()">السؤال التالي ➡️</button>
+
+  </div>  <script>
+    const questions = [
+      "هل سبق وكذبت على أعز صديق لك؟ 😶",
+      "هل تغار من أحد موجود معنا الآن؟ 👀",
+      "هل أخفيت سر خطير عن أهلك؟ 😬",
+      "هل ممكن تخون لو ضمنت ما ينكشف أمرك؟ 😈",
+      "هل تكلمت بسوء عن شخص تحبه؟ 🤐",
+      "هل تمنيت الشر لشخص قريب منك؟ 😵",
+      "هل شعرت يومًا أنك بلا قيمة؟ 💭",
+      "هل استغليت شخص كان يحبك؟ 💔",
+      "هل عندك سر تخاف ينكشف؟ 😨",
+      "هل ندمت على صداقة معينة؟ 😕",
+      "هل سرقت شيء ولو بسيط؟ 🫣",
+      "هل تحب لفت الانتباه دائمًا؟ 😎",
+      "هل عندك وجهان مع الناس؟ 🎭",
+      "هل خنت ثقة شخص قريب؟ 😢",
+      "هل قلت كلام جارح وتمنيت ترجع الزمن؟ ⏳",
+      "هل فكرت تنتقم من شخص؟ 🔥",
+      "هل تخاف من مواجهة حقيقتك؟ 🪞",
+      "هل تحكم على الناس من شكلهم؟ 👤",
+      "هل ضحكت بوجه شخص تكرهه؟ 😬",
+      "هل عندك رسالة تتمنى ما أرسلتها؟ 📱",
+      "هل تحب شخص وما تقدر تقوله؟ ❤️",
+      "هل بكيت سرًا بسبب أحد؟ 😢",
+      "هل حسيت بالغيرة من صديقك المقرب؟ 💢",
+      "هل خذلت شخص كان يثق بك؟ 😔",
+      "هل تخاف تخسر الكل فجأة؟ 🥀",
+      "هل تتمنى تبدأ حياتك من جديد؟ 🌙",
+      "هل كذبت كذبة كبيرة جدًا؟ 😶‍🌫️",
+      "هل تخفي جزء من شخصيتك؟ 🎭",
+      "هل حسيت بالندم على حب قديم؟ 💔",
+      "هل تثق بنفسك فعلًا؟ 🤔",
+      "هل مرّ عليك يوم كرهت نفسك؟ 😞",
+      "هل تمنيت تكون شخصًا آخر؟ 🫥",
+      "هل جرحت شخصًا بدون قصد؟ 💬",
+      "هل تتظاهر بالقوة وأنت ضعيف؟ 🥺",
+      "هل عندك خوف ما يعرفه أحد؟ 🌫️",
+      "هل تحب الوحدة أكثر من الناس؟ 🌌",
+      "هل تندم على قرار مهم؟ 📉",
+      "هل تخاف من المستقبل؟ ⏳",
+      "هل ضيعت فرصة كبيرة؟ 🚪",
+      "هل سامحت شخص ما يستاهل؟ 🕊️",
+      "هل تشعر أنك مختلف عن الجميع؟ ✨",
+      "هل أخفيت دموعك يومًا؟ 😢",
+      "هل اشتقت لشخص ما ينفع ترجع له؟ 🌧️",
+      "هل تمنيت الاعتذار وما قدرت؟ 💌",
+      "هل خفت من قول الحقيقة؟ 🫢",
+      "هل ضحيت بشيء مهم لأجل أحد؟ 🎁",
+      "هل تمنيت تختفي فجأة؟ 🌫️",
+      "هل تحس إن قلبك تعب؟ 💔",
+      "هل ما زال هناك شيء يؤلمك؟ 🖤",
+      "هل أنت مستعد للسؤال الأخير…؟ 😏"
+    ];
+
+    let index = -1;
+
+    function nextQuestion() {
+      index++;
+      if (index < questions.length) {
+        document.getElementById("question").textContent = questions[index];
+        document.getElementById("nextBtn").style.display = "none";
+      } else {
+        document.getElementById("question").textContent = "انتهت الأسئلة 😌🔥";
+      }
+    }
+
+    function answerYes() {
+      nextQuestion();
+    }
+
+    function answerNo() {
+      document.getElementById("question").textContent = "هههه واضح 😜 اضغط التالي نكمل 😏";
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+  </script></body>
+</html>
